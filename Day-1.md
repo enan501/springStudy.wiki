@@ -60,6 +60,7 @@ public class ExampleListener {
 }
 </pre>
 </details>
+
 POJO 지향 프로그래밍의 장점  
 >    이해를 돕기 위해 POJO 방식이 아닐 때를 생각해 보면,  
 >     1) 특정 기술에 의존적이게 되어 확장성이 매우 떨어지고,  
@@ -88,7 +89,7 @@ POJO 지향 프로그래밍의 장점
 4. 스캔한 패키지에 들어있는 클래스 중 @Component 어노테이션이 붙어있는 클래스들의 인스턴스 생성
 5. 이 때 @Autowired 와 같이 어떤 객체가 다른 객체에 의존적이라는 것을 나타내는 어노테이션이 존재한다면, 의존적인 객체에다 필요한 객체의 레퍼런스를 주입해 준다.
 > (책 예시 기준으로 Restaurant 객체는 Chef 객체가 필요하다는 어노테이션 @Autowired 이 있으므로, 스프링은 Chef객체의 레퍼런스를 Restaurat 객체에 주입) 
-
+  
 ### 3. 어노테이션 정리  
 * Lombok 관련  
 @Setter : setter 메서드를 생성해주는 역할  
@@ -101,11 +102,12 @@ POJO 지향 프로그래밍의 장점
 @RunWith(SpringJUnit4ClassRunner.class) : SpringJUnit4ClassRunner 클래스를 사용해 테스트한다
 @ContextConfiguration("file:src/main/webapp/WEB-INF/spring/root-context.xml") : 테스트에 필요한 객체들을 빈으로 등록할 수 있도록 설정 파일 지정  
 @Test : 유닛 테스트를 진행할 대상 메서드임을 표시    
-
+  
 ### 4. 의문점  
-bean과 component는 같은 말인가?
- -> @Component 어노테이션은 해당 객체를 bean으로 등록한다는 뜻  
- -> @Bean != @Component  
- -> @Bean은 외부에서 만들어진 객체(예를 들면 외부 API, 라이브러리 등)를 bean으로 등록, @Component는 spring이 객체를 만들어서 bean에 등록  
- -> @Bean은 반환되는 객체를 bean에 등록하고, @Component는 객체를 생성해 bean에 등록한다는 차이점이 있음  
- -> @Bean은 메서드에 적용, @Component는 클래스에 적용  
+* bean과 component는 같은 말인가?  
+> bean : 스프링이 관리하는 객체를 나타내는 말  
+> @Component 어노테이션은 해당 객체를 스프링이 관리하는 객체인 bean으로 등록한다는 뜻  
+> @Bean : 개발자가 직접 제어할 수 없는, 외부에서 만들어진 라이브러리를 bean에 등록할 때 사용하는 어노테이션. @Bean != @Component  
+> @Bean은 외부에서 '만들어진' 객체(예를 들면 외부 API, 라이브러리 등)를 bean으로 등록, @Component는 spring이 객체를 '만들어서' bean에 등록  
+> @Bean은 반환되는 객체를 bean에 등록하고, @Component는 객체를 생성해 bean에 등록한다는 차이점이 있음  
+> @Bean은 메서드에 적용, @Component는 클래스에 적용  
