@@ -122,12 +122,13 @@ public class SampleController {
 1. POJO(Plain Old Java Object) 기반  
 > POJO : 별도의 라이브러리에 종속적이지 않고, 일반적인 Java 코드를 이용해 구성된 객체  
 <details markdown="1">
-<summary> 자세히 </summary>
+<summary> 자세히 </summary>  
+
 * POJO 방식을 사용하지 않음 -> 특정 환경에 결합도가 높다.<br>
 MessageListener를 이미 상속받았기 때문에 다른 객체에 대한 상속이 제한되고, 다른 리스너로 교체하기도 번거로움)<br>
-<details markdown="1">
-<summary> 예시 </summary>
-<pre>
+
+```
+// POJO 방식을 따르지 않은 예시
 public class ExampleListener implements MessageListener {
   public void onMessage(Message message) {
     if (message instanceof TextMessage) {
@@ -142,13 +143,10 @@ public class ExampleListener implements MessageListener {
       throw new IllegalArgumentException("Message must be of type TextMessage");
     }
   }
-</pre>
-</details>
-<br>
+```
 * POJO 지향적 -> 특정 환경과 결합도가 낮음. 다른 리스너로 교체하고 싶은 경우 코드는 재사용되고 어노테이션만 갈아끼우면 됨)  
-<details markdown="1">
-<summary> 예시 </summary>
-<pre>
+```
+// POJO 방식을 따른 예시
 @Component
 public class ExampleListener {
   @JmsListener(destination = "myDestination")
@@ -156,8 +154,7 @@ public class ExampleListener {
     System.out.println(message);
   }
 }
-</pre>
-</details>
+```
 
 * POJO 지향 프로그래밍의 장점  
 >    이해를 돕기 위해 POJO 방식이 아닐 때를 생각해 보면,  
@@ -166,6 +163,7 @@ public class ExampleListener {
 >     3) 코드의 재사용성도 낮아 어떤 API를 교체한다고 했을 때 많은 곳을 수정해야 하며,  
 >     4) 가독성도 떨어진다.  
 >    그렇기 때문에 POJO 방식을 따르면 생산성에서도 유리하고 테스트가 쉽다.
+***
 </details>
 
 2. 의존성 주입을 통한 객체간 관계 구성  
