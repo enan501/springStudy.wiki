@@ -117,13 +117,14 @@ public class SampleController {
 > testAnnotationProcessor 'org.projectlombok:lombok:1.18.12'
 > ```
 ### 2. 스프링  
-스프링이란 자바 기반의 경량 프레임워크로
+> 스프링 : 자바 플랫폼을 위한 오픈 소스 경량 애플리케이션 프레임워크  
 #### 2.1 스프링의 주요 특징  
 1. POJO(Plain Old Java Object) 기반  
->    POJO : 별도의 라이브러리에 종속적이지 않고, 일반적인 Java 코드를 이용해 구성된 객체  
-
-* POJO 방식을 사용하지 않음 -> 특정 환경에 결합도가 높다.  
-MessageListener를 이미 상속받았기 때문에 다른 객체에 대한 상속이 제한되고, 다른 리스너로 교체하기도 번거로움)  
+> POJO : 별도의 라이브러리에 종속적이지 않고, 일반적인 Java 코드를 이용해 구성된 객체  
+<details markdown="1">
+<summary> 자세히 </summary>
+* POJO 방식을 사용하지 않음 -> 특정 환경에 결합도가 높다.<br>
+MessageListener를 이미 상속받았기 때문에 다른 객체에 대한 상속이 제한되고, 다른 리스너로 교체하기도 번거로움)<br>
 <details markdown="1">
 <summary> 예시 </summary>
 <pre>
@@ -143,7 +144,7 @@ public class ExampleListener implements MessageListener {
   }
 </pre>
 </details>
-
+<br>
 * POJO 지향적 -> 특정 환경과 결합도가 낮음. 다른 리스너로 교체하고 싶은 경우 코드는 재사용되고 어노테이션만 갈아끼우면 됨)  
 <details markdown="1">
 <summary> 예시 </summary>
@@ -158,13 +159,15 @@ public class ExampleListener {
 </pre>
 </details>
 
-POJO 지향 프로그래밍의 장점  
+* POJO 지향 프로그래밍의 장점  
 >    이해를 돕기 위해 POJO 방식이 아닐 때를 생각해 보면,  
 >     1) 특정 기술에 의존적이게 되어 확장성이 매우 떨어지고,  
 >     2) 독립적으로 테스트 하기도 힘들고,  
 >     3) 코드의 재사용성도 낮아 어떤 API를 교체한다고 했을 때 많은 곳을 수정해야 하며,  
 >     4) 가독성도 떨어진다.  
 >    그렇기 때문에 POJO 방식을 따르면 생산성에서도 유리하고 테스트가 쉽다.
+</details>
+
 2. 의존성 주입을 통한 객체간 관계 구성  
 >   [2.2]()에서 자세히 설명
 3. AOP(Aspect Oriented Programming) 지원  
@@ -179,7 +182,7 @@ POJO 지향 프로그래밍의 장점
 >   위 예시에서 A와 B 같이 스프링이 관리하는 객체들을 'Bean' 이라고 부르고, 스프링에서 이 Bean들을 관리하는 객체를 Application Context 라고 한다.  
 >   Application Context는 Bean들을 생성하고 관계를 맺는 역할을 한다.  
 #### 2.3 스프링의 동작  
-과정
+* 과정
 1. 스프링 프레임워크가 시작되면 먼저 스프링이 사용하는 메모리 영역(=Context)을 만든다. (= Application Context 라는 이름의 객체)
 2. 스프링은 자신이 생성하고 관리해야 하는 객체들에 대한 설정이 필요한데, 이 설정들이 적힌 파일이 root-context.xml
 3. root-context.xml에 적혀 있는 <context:component-scan> 태그의 내용을 통해 해당 패키지를 스캔
