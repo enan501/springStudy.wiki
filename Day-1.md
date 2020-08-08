@@ -16,6 +16,100 @@
 ### 1. 환경 설정  
 #### 1.1 과정  
 [참고 서적](https://book.naver.com/bookdb/book_detail.nhn?bid=13993776)은 이클립스와 maven을 기준으로 설명하나, 여러 추천에 의해 IntelliJ와 gradle을 사용해 환경을 설정하기로 했다.  
+<details markdown="1">
+<summary>환경 설정 과정</summary>
+    1. InteliJ Ultimate로 설치, 학교 메일로 인증<br>
+    2. Jdk 설치 (Homebrew)<br>
+    3. Gradle 설치 (Homebrew)<br>
+    4. 새 프로젝트 gradle로 설치 - java, web 체크<br>
+    5. build.gradle -dependency 에 아래 추가<br>
+<pre>
+compile group: 'org.springframework', name: 'spring-context', version: '5.2.8.RELEASE'
+compile group: 'org.springframework', name: 'spring-test', version: '5.2.8.RELEASE'
+</pre>
+    4. Preference - plugin 에서 lombok 설치후 ide 재시작<br>
+    5. build.gradle -dependency 에 아래 추가<br>
+<pre>compile group: 'org.projectlombok', name: 'lombok', version: '1.18.12'</pre>
+    6. Preferences -> Build, Execution,Deployment -> Compiler -> Annotation Processors -> Default에서 Enable annotation processing 체크<br>
+    7. build.gradle -dependency 에 아래 추가<br>
+<pre>compile group: 'log4j', name: 'log4j', version: '1.2.17'</pre>
+    8. Src - main - resources 에 log4j.properties 파일 생성 후 아래 내용 작성 <br>
+<pre>
+log4j.properties
+log4j.rootLogger=INFO, stdout
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.Target=System.out
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern= %-5p %c{1}:%L - %m%n
+</pre>
+    9. Tomcat 9.0 설치 (Homebrew)<br>
+    10. Run - Edit Configurations - 왼쪽위 + 버튼 - Tomcat Server - Local 추가<br>
+        (만약 application server에 아무것도 없다면 tomcat 설치한 폴더 지정 (내기준 /usr/local/Cellar/tomcat/9.0.37/libexec))<br>
+    11. 아래쪽 Fix버튼 누르고 ok 후 실행되는지 확인 ㄲ 화면에 $end$라고 뜨면 정상!<br>
+— [스프링mvc 추가] — <br>
+    12. build.gradle -dependency 에 아래 추가<br>
+<pre>compile group: 'org.springframework', name: 'spring-webmvc', version: '5.2.8.RELEASE'</pre>
+    13. webapp 폴더 아래에 WEB-INF 폴더 생성, 그 안에 spring 폴더, 그 안에 appServlet 폴더<br>
+<pre>
+webapp
+	ㄴWEB-INF
+		ㄴspring
+			ㄴappServlet
+</pre>
+    14. Spring 폴더 선택하고 File-New-XML configuration file - Spring Config 눌러서 root-context.xml 추가<br>
+    15. appServlet폴더 선택하고 File-New-XML configuration file - Spring Config 눌러서 servlet-context.xml 추가<br>
+    16. File - Project structure - Facets 가서 Spring에 main거 선택해서 아래쪽에 + 누르고 두개 다 체크하고 ok <br>
+    17. Src-main-java 폴더에 org.zerock.controller 패키지 만들고 거기에 SampleController 클래스 하나 만들어서 아래 내용 추가<br>
+<pre>
+package org.zerock.controller;
+import lombok.extern.log4j.Log4j;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+@Controller
+@Log4j
+public class SampleController {
+    @GetMapping("/doA")
+    public void doA(){
+        log.info("doA called ...........");
+        log.info("----------------------");
+    }
+}
+</pre>
+    18. Servlet-context.xml의 beans 태그 안쪽에 아래 추가<br>
+<pre>
+&lt;mvc:annotation-driven/>
+&lt;context:component-scan base-package="org.zerock.controller"/>
+&lt;bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+    &lt;property name="prefix" value="/WEB_INF/views/" />
+    &lt;property name="suffix" value=".jsp" />
+&lt;/bean>
+</pre>
+    19. File - Project structure - Facets 에서 web gradle 어쩌고 선택하고 위쪽 + 눌러서 web.xml추가 후 안쪽에 아래 내용 삽입
+<pre><code>
+&lt;context-param>
+    &lt;param-name>contextConfigLocation</param-name>
+    &lt;param-value>/WEB-INF/spring/root-context.xml</param-value>
+&lt;/context-param>
+&lt;listener>
+    &lt;listener-class>
+        org.springframework.web.context.ContextLoaderListener
+    &lt;/listener-class>
+&lt;/listener>
+&lt;servlet>
+    &lt;servlet-name>appServlet</servlet-name>
+    &lt;servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    &lt;init-param>
+        &lt;param-name>contextConfigLocation</param-name>
+        &lt;param-value>/WEB-INF/spring/appServlet/servlet-context.xml</param-value>
+    &lt;/init-param>
+&lt;/servlet>
+&lt;servlet-mapping>
+    &lt;servlet-name>appServlet</servlet-name>
+    &lt;url-pattern>/</url-pattern>
+&lt;/servlet-mapping>
+</code></pre>
+</details>
+
 #### 1.2 막혔던 부분  
 > log나 annotation 부분에서 cannot find symbol 에러가 날 때 -> 아래 내용을 build.gradle에 추가해주기  
 > ```
@@ -27,9 +121,11 @@
 #### 2.1 스프링의 주요 특징  
 1. POJO(Plain Old Java Object) 기반  
 >    POJO : 별도의 라이브러리에 종속적이지 않고, 일반적인 Java 코드를 이용해 구성된 객체  
+
+* POJO 방식을 사용하지 않음 -> 특정 환경에 결합도가 높다.  
+MessageListener를 이미 상속받았기 때문에 다른 객체에 대한 상속이 제한되고, 다른 리스너로 교체하기도 번거로움)  
 <details markdown="1">
-<summary>* POJO가 지켜지지 않은 예시 </summary>
-(특정 환경(여기서는 리스너)에 결합도가 높음. MessageListener를 이미 상속받았기 때문에 다른 객체에 대한 상속이 제한되고, 다른 리스너로 교체하기도 번거로움) <br>
+<summary> 예시 </summary>
 <pre>
 public class ExampleListener implements MessageListener {
   public void onMessage(Message message) {
@@ -47,9 +143,10 @@ public class ExampleListener implements MessageListener {
   }
 </pre>
 </details>
+
+* POJO 지향적 -> 특정 환경과 결합도가 낮음. 다른 리스너로 교체하고 싶은 경우 코드는 재사용되고 어노테이션만 갈아끼우면 됨)  
 <details markdown="1">
-<summary>* POJO 지향적인 예시 </summary>
-   (특정 환경과 결합도가 낮음. 다른 리스너로 교체하고 싶은 경우 코드는 재사용되고 어노테이션만 갈아끼우면 됨) <br>
+<summary> 예시 </summary>
 <pre>
 @Component
 public class ExampleListener {
@@ -99,7 +196,7 @@ POJO 지향 프로그래밍의 장점
 @Component - 스프링에서 객체로 만들어서 관리하는 대상(Bean)임을 명시하는 어노테이션 
 @Autowired - 의존성을 주입해주라는 어노테이션  
 * 테스트 관련 어노테이션  
-@RunWith(SpringJUnit4ClassRunner.class) : SpringJUnit4ClassRunner 클래스를 사용해 테스트한다
+@RunWith(SpringJUnit4ClassRunner.class) : SpringJUnit4ClassRunner 클래스를 사용해 테스트한다  
 @ContextConfiguration("file:src/main/webapp/WEB-INF/spring/root-context.xml") : 테스트에 필요한 객체들을 빈으로 등록할 수 있도록 설정 파일 지정  
 @Test : 유닛 테스트를 진행할 대상 메서드임을 표시    
   
