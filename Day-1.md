@@ -167,7 +167,7 @@ public class ExampleListener {
 </details>
 
 2. 의존성 주입을 통한 객체간 관계 구성  
->   [2.2]()에서 자세히 설명
+>   [2.2](https://github.com/enan501/springStudy/wiki/Day-1#22-%EC%9D%98%EC%A1%B4%EC%84%B1-%EC%A3%BC%EC%9E%85%EC%9D%98-%EA%B0%9C%EB%85%90)에서 자세히 설명
 3. AOP(Aspect Oriented Programming) 지원  
 >  (횡단 관심사 : 비즈니스 로직은 아니지만 반드시 처리가 필요한 부분 (대부분의 시스템이 공통으로 가지고 있는 보안이나 로그, 트랜잭션 등의 부분))  
 >  AOP란 횡단 관심사를 모듈로 분리하는 프로그래밍 패러다임  
