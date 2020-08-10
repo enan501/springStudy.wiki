@@ -87,8 +87,8 @@ public class SampleController {
     19. File - Project structure - Facets 에서 web gradle 어쩌고 선택하고 위쪽 + 눌러서 web.xml추가 후 안쪽에 아래 내용 삽입
 <pre><code>
 &lt;context-param>
-    &lt;param-name>contextConfigLocation</param-name>
-    &lt;param-value>/WEB-INF/spring/root-context.xml</param-value>
+    &lt;param-name>contextConfigLocation&lt;/param-name>
+    &lt;param-value>/WEB-INF/spring/root-context.xml&lt;/param-value>
 &lt;/context-param>
 &lt;listener>
     &lt;listener-class>
@@ -96,16 +96,16 @@ public class SampleController {
     &lt;/listener-class>
 &lt;/listener>
 &lt;servlet>
-    &lt;servlet-name>appServlet</servlet-name>
-    &lt;servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    &lt;servlet-name>appServlet&lt;/servlet-name>
+    &lt;servlet-class>org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class>
     &lt;init-param>
-        &lt;param-name>contextConfigLocation</param-name>
-        &lt;param-value>/WEB-INF/spring/appServlet/servlet-context.xml</param-value>
+        &lt;param-name>contextConfigLocation&lt;/param-name>
+        &lt;param-value>/WEB-INF/spring/appServlet/servlet-context.xml&lt;/param-value>
     &lt;/init-param>
 &lt;/servlet>
 &lt;servlet-mapping>
-    &lt;servlet-name>appServlet</servlet-name>
-    &lt;url-pattern>/</url-pattern>
+    &lt;servlet-name>appServlet&lt;/servlet-name>
+    &lt;url-pattern>/&lt;/url-pattern>
 &lt;/servlet-mapping>
 </code></pre>
 </details>
