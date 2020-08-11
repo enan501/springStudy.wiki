@@ -80,7 +80,7 @@ public class SampleController {
 &lt;mvc:annotation-driven/>
 &lt;context:component-scan base-package="org.zerock.controller"/>
 &lt;bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-    &lt;property name="prefix" value="/WEB_INF/views/" />
+    &lt;property name="prefix" value="/WEB-INF/views/" />
     &lt;property name="suffix" value=".jsp" />
 &lt;/bean>
 </pre>
