@@ -1,1 +1,1 @@
-Welcome to the springStudy wiki!
+<h1>스터디 회차별로 학습한 내용을 정리해서 위키에 올리고 있습니다!</h1>
