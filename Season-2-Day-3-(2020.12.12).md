@@ -114,7 +114,7 @@
 <details markdown="1">
 <summary>2.1 API 명세서</summary>
 
-- UserController  
+- CustomerController  
   - signUp  
   - signIn  
   - signOut  
