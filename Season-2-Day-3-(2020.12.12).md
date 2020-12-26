@@ -119,7 +119,7 @@
   - signIn  
   - signOut  
   - 탈퇴  
-  - user (get,put)  
+  - customer(get,put)  
 - SellerController  
   - signUp  
   - signIn  
