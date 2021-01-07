@@ -7,10 +7,8 @@
 ### 1. 주석
   1.1 좋은 주석  
   1.2 나쁜 주석
-### 2. 개발 구조  
-  2.1 폴더 구조  
+### 2. 프로젝트 구조   
 ### 3. 회원가입 모듈 
-  2.1 API 명세서  
 ***  
 ## 1. 주석 (클린 코드 4장)
 ```
@@ -72,31 +70,42 @@ if ((employee.flags && HOURLY_FLAG) && (employee.age>65))
 </details>    
 
 ***
-## 2. API 명세서 작성      
-<details markdown="1">
-<summary>2.1 API 명세서</summary>
+## 2. 프로젝트 구조
+### 결론
+1. DDD 기반으로 진행
+1. 객체 간 의존성을 줄이고, 책임을 다할 것
 
-- CustomerController  
-  - signUp  
-  - signIn  
-  - signOut  
-  - 탈퇴  
-  - customer(get,put)  
-- SellerController  
-  - signUp  
-  - signIn  
-  - signOut  
-  - 탈퇴  
-  - seller (get,put)  
-  - sellers(get)  
-- OrderController  
-  - favoriteTime(get,post, put)  
-  - favoriteBakery(get,post ,update)  
-  - favoriteBread(get,post, update)  
-  - order (get, post, update, delete)  
-  - orders (get)  
-- BreadController  
-  - bread (get,post,update,delete)  
-  - breads (get)  
-  - soldout (post)  
-</details>
+참고: https://medium.com/react-native-seoul/%EB%8F%84%EB%A9%94%EC%9D%B8-%EC%A3%BC%EB%8F%84-%EC%84%A4%EA%B3%84-domain-driven-design-in-real-project-1-%EB%8F%84%EB%A9%94%EC%9D%B8-83a5e31c5e45
+### DDD
+```
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── example
+    │   │           └── demo
+    │   │               ├── DemoApplication.java
+    │   │               ├── Customer
+    │   │               │   ├── controller
+    │   │               │   ├── domain // entity, repository, dto, vo
+    │   │               │   ├── exception
+    │   │               │   └── service
+    │   │               └── Seller
+    │   │               |   ├── controller
+    │   │               |   ├── domain
+    │   │               |   ├── exception
+    │   │               |   └── service
+    |   |               └── global 
+    │   │                   └── exception
+    │   └── resources
+    │       └── application.properties
+```
+
+### 계층형
+<img width="273" alt="Screen_Shot_2020-12-26_at_4 52 23_PM" src="https://user-images.githubusercontent.com/48347010/103905366-dbf62d80-5141-11eb-9877-2912525c92fc.png">
+
+
+***
+### 회원가입 모듈
+
+![image](https://user-images.githubusercontent.com/48347010/103906079-c5040b00-5142-11eb-9e74-437429ed3a9f.png)
