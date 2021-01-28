@@ -85,12 +85,12 @@ if ((employee.flags && HOURLY_FLAG) && (employee.age>65))
     │   │       └── example
     │   │           └── demo
     │   │               ├── DemoApplication.java
-    │   │               ├── Customer
+    │   │               ├── customer
     │   │               │   ├── controller
     │   │               │   ├── domain // entity, repository, dto, vo
     │   │               │   ├── exception
     │   │               │   └── service
-    │   │               └── Seller
+    │   │               └── seller
     │   │               |   ├── controller
     │   │               |   ├── domain
     │   │               |   ├── exception
