@@ -47,11 +47,11 @@
 ### 1. jpa에서 사용하는 db접근 인터페이스다.  
 <br/>
 <br/>
-## 4.  entity  
+## 5.  entity  
 <div><img src="https://user-images.githubusercontent.com/48399897/107146445-a4221600-698b-11eb-88da-5f35ba9efb79.JPG" width="40%" height="30%" > </div> 
 ### 1. 사용하는 객체  
 <br/>
 <br/>
-## 4.  dto  
+## 6.  dto  
 <div><img src="https://user-images.githubusercontent.com/48399897/107146360-0fb7b380-698b-11eb-8835-4b2886ca5658.JPG" width="40%" height="30%" > </div> 
 ### 1. jpa를 사용한 orm시 db에 접근하는 객체  
