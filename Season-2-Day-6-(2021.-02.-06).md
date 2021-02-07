@@ -23,7 +23,7 @@
 
 
 ### 프로젝트 구조(DDD기반)
-<img width="273" alt="Screen_Shot_2020-12-26_at_4 52 23_PM" src="">
+<div><img src="https://user-images.githubusercontent.com/48347010/103905366-dbf62d80-5141-11eb-9877-2912525c92fc.png" width="80%" height="60%"  alt="프로젝트 구조"> </div>  
 
 
 ***
