@@ -21,10 +21,13 @@
 
 
 ### 프로젝트 구조(DDD기반)
-<div><img src="https://user-images.githubusercontent.com/48347010/103905366-dbf62d80-5141-11eb-9877-2912525c92fc.png" width="40%" height="30%"  alt="프로젝트 구조"> </div>  
+<div><img src="https://user-images.githubusercontent.com/48399897/107146379-31189f80-698b-11eb-8ff0-36faa19a0788.JPG"> </div>  
 
 
 ***
-### 주요 흐름 설명
-# 1. controller에서 rest api형식으로 user관련 request 처리
-# 2.
+### 컴포넌트별 주요 흐름 설명
+## 1. controller에서 rest api형식으로 user관련 request 처리
+<div><img src="https://user-images.githubusercontent.com/48399897/107146427-80f76680-698b-11eb-871c-e915634b94c3.JPG"> </div>  
+### 1. @requestbody를 사용하여 dto에 매칭되는 변수값을 request시 받는다.
+### 2. service를 사용하여 비즈니스 영역 호출 
+## 2.
