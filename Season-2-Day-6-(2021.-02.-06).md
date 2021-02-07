@@ -28,8 +28,7 @@
 ### 컴포넌트별 주요 흐름 설명  
 ## 1. controller에서 rest api형식으로 user관련 request 처리  
 <div><img src="https://user-images.githubusercontent.com/48399897/107146427-80f76680-698b-11eb-871c-e915634b94c3.JPG" width="40%" height="30%" > </div>  
-### 1. @requestbody를 사용하여 dto에 매칭되는 변수값을 request시 받는다.  
-### 1. @requestbody를 사용하여 dto에 매칭되는 변수값을 request시 받는다.  
+### 1. @requestbody를 사용하여 dto에 매칭되는 변수값을 request시 받는다. 
 ### 2. serviceinterface를 사용하여 비즈니스 영역 호출  
 <br/>
 <br/>
