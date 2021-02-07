@@ -34,26 +34,36 @@
 ### 2. serviceinterface를 사용하여 비즈니스 영역 호출  
 <br/>
 <br/>
+
 ## 2.  serviceinterface에서 상황에 필요한 함수 호출   
 <div><img src="https://user-images.githubusercontent.com/48399897/107146429-8a80ce80-698b-11eb-8067-017290ba76c5.JPG" width="40%" height="30%" > </div>  
+
 <br/>
 <br/>
+
 ## 3.  serviceinterface에서 정의한 함수 구현  
 <div><img src="https://user-images.githubusercontent.com/48399897/107146432-8f458280-698b-11eb-9ae9-2309f1735563.JPG" width="40%" height="30%" > </div> 
+
 ### 1. save함수는 repository를 통해 db에 insert하는 함수   
 ### 2. 기존의 mybatis를 통해 쿼리를 작성하는 방식대신 jpa를 사용하여 2번처럼 쿼리를 대신한다.  
 <br/>
 <br/>
+
 ## 4.  repository   
 <div><img src="https://user-images.githubusercontent.com/48399897/107146439-9c627180-698b-11eb-9f09-e8e8823dc5c7.JPG" width="40%" height="30%" > </div> 
+
 ### 1. jpa에서 사용하는 db접근 인터페이스다.  
 <br/>
 <br/>
+
 ## 5.  entity  
 <div><img src="https://user-images.githubusercontent.com/48399897/107146445-a4221600-698b-11eb-88da-5f35ba9efb79.JPG" width="40%" height="30%" > </div> 
+
 ### 1. 사용하는 객체  
 <br/>
 <br/>
+
 ## 6.  dto  
 <div><img src="https://user-images.githubusercontent.com/48399897/107146360-0fb7b380-698b-11eb-8835-4b2886ca5658.JPG" width="40%" height="30%" > </div> 
+
 ### 1. jpa를 사용한 orm시 db에 접근하는 객체  
