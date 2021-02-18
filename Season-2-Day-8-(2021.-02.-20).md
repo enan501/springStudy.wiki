@@ -28,6 +28,16 @@ Representational State Transfe라는 용어의 약자이다.
 2. Stateless(무상태)  
     - REST는 Server에서 Client Context를 유지X  
     - 각각의 요청을 별개의 것으로 인식
+3. Cacheable  
+    - HTTP의 기존 웹 표준을 그대로 사용하기 때문에 HTTP가 가진 캐싱 기능 적용이 가능하다.  
+4. Layered System  
+    - Client는 REST API 서버만 호출  
+    - REST API서버는 필요한 계층을 유연하게 추가할 수 있다. ex) 암호화, 로드밸런싱..
+5. Interface 일관성  
+    - HTTP표준를 지킨다면 언어나 플랫폼의 제약을 받지 않는다.  
+
+## REST API란  
+Rest 기반의 규칙들을 지켜서 설계된 API를 Rest API 혹은 Restful API이라고 한다.  
 
 
 # 3. JWT  
