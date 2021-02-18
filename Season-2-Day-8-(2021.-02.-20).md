@@ -17,10 +17,18 @@ Representational State Transfe라는 용어의 약자이다.
 - 행위(Verb): HTTP METHOD  
 - 표현(Representations)  
 <br/>
-<h1>정리 : REST는 URI를 통해 자원을 표현하고 HTTP METHOD를 통해 주고 받는 것</h1>
+<h2>정리 : REST는 URI를 통해 자원을 표현하고 HTTP METHOD를 통해 주고 받는 것</h2>
 
-### 질문
-- 어떤 기준으로 우리 코드 / 외부 코드(경계를 깔끔하게 처리해야 할)를 나눌까?  
+
+### REST의 특징  
+1. Server-Client구조  
+    - REST Server: API를 제공하고 비즈니스 로직 처리 및 저장을 책임진다.  
+    - Client: 사용자 인증이나 context(세션, 로그인 정보) 등을 직접 관리하고 책임진다.  
+    - 서로간 의존성이 줄어든다.  
+2. Stateless(무상태)  
+    - REST는 Server에서 Client Context를 유지X  
+    - 각각의 요청을 별개의 것으로 인식
+
 
 # 3. JWT  
 
