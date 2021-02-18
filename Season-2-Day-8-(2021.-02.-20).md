@@ -17,7 +17,6 @@ Representational State Transfe라는 용어의 약자이다.
 - 행위(Verb): HTTP METHOD  
 - 표현(Representations)  
 <br/>
-<h2>정리 : REST는 URI를 통해 자원을 표현하고 HTTP METHOD를 통해 주고 받는 것</h2>
 
 
 ### REST의 특징  
@@ -38,6 +37,16 @@ Representational State Transfe라는 용어의 약자이다.
 
 ## REST API란  
 Rest 기반의 규칙들을 지켜서 설계된 API를 Rest API 혹은 Restful API이라고 한다.  
+
+###REST API 설계 규칙  
+1. URI는 정보의 자원을 표현해야 한다.  
+    - 주소에 행위보다는 명사가 들어가야 한다.
+    - 대문자 보다는 소문자
+2. URI에 HTTP METHOD가 들어가서는 안된다.
+    - ex) member/delete/id?=1  (X)  
+3. 가독성을 높일때는 '_' 보다는 '-' 사용  
+4. 파일 확장자는 URI에 표시하지 않는다.  
+5. URI의 마지막엔 '/'를 사용하지 않는다.  
 
 
 # 3. JWT  
