@@ -38,7 +38,7 @@ Representational State Transfe라는 용어의 약자이다.
 ## REST API란  
 Rest 기반의 규칙들을 지켜서 설계된 API를 Rest API 혹은 Restful API이라고 한다.  
 
-###REST API 설계 규칙  
+### REST API 설계 규칙    
 1. URI는 정보의 자원을 표현해야 한다.  
     - 주소에 행위보다는 명사가 들어가야 한다.
     - 대문자 보다는 소문자
