@@ -1,8 +1,8 @@
 ## Day 8
 > 모임날짜: 2020-03-07(일)  
 > 참여자: `강인한, 김근욱, 최승연, 한승엽`  
-> 주제:  1.JPA / 2.RESTFUL API / 3.JWT / 4.Controller Advice
-> 기타: Spring boot -> nest.js 로 잠시 전환!
+> 주제:  1.JPA / 2.RESTFUL API / 3.JWT / 4.Controller Advice   
+> 기타: Spring boot -> nest.js 로 (잠시) 전환!
 
 # 1. JPA  
 내용 살펴보기: https://www.notion.so/seungyeondev/10-ab67fabc814b4313a3ffee5c7e5d684c
