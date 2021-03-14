@@ -59,6 +59,18 @@ public void testGetPageHierarchyAsXml() throws Exception {
 # 2. nest.js 시작하기
 
 ### nest.js 가 뭐야?
+- node.js 의 프레임워크 중 한 가지 //node.js: java script 런타임 환경
+- TypeScript로 이루어짐.
+- 앵귤러 아키텍트의 영향 받음
+- ObjectOrientedProgramming + FunctionalProgramming 가능
+- 공식 문서: https://docs.nestjs.com/
 
-### 그
+### 시작하기
+- (추천)ide: WebStorm, VSCode
+- 따라하기
+```
+1. @nestjs/cli 설치: npm i -g @nestjs/cli
+2. 프로젝트 생성: nest new {프로젝트 이름}
+3. 실행: nest start (localhost:3000 으로 hello world 확인 가능!)
+```
 
