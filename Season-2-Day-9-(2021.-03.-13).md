@@ -21,8 +21,6 @@
   - 표현력
   - 이 기준이 비롯된 기반: "TC는 최소의 표현으로 많은 것을 나타내야 함"
 
-
-
 ## F.I.R.S.T 규칙
 1. Fast(빠르게): 테스트는 자주 돌려야 하기 때문에 빨리 돌아가야 함.
 2. Independent(독립적으로): 각 테스트는 서로 의존하면 안 됨.
@@ -44,13 +42,23 @@
   - 테스트 코드와 싲레 코드가 거의 동시에 운영됨
   - 커버리지율이 엄청 높은 tc 작성이 가능해짐
 
+### TC 예시
+``` java
+public void testGetPageHierarchyAsXml() throws Exception {
+	makePages("PageOne", "PageOne.ChildOne", "PageTwo"); // BUILD: 테스트 자료를 만든다
+
+	submitRequest("root", "type:pages"); // OPERATE : 테스트 자료를 조작한다
+
+	assertResponseIsXML(); // CHECK : 조작한 결과가 올바른지 확인한다
+	assertResponseContains(
+		"<name>PageOne</name>", "<name>PageTwo</name>", "<name>ChildOne</name>");
+}
+
+```
 
 # 2. nest.js 시작하기
 
-## REST란
+### nest.js 가 뭐야?
 
-### REST의 구성요소  
-- 자원(Resource): URI  
-- 행위(Verb): HTTP METHOD  
-- 표현(Representations)  
+### 그
 
