@@ -4,7 +4,7 @@
 > 주제:  1.JPA / 2.RESTFUL API / 3.JWT / 4.Controller Advice
 
 # 1. JPA  
- 
+내용 살펴보기: https://www.notion.so/seungyeondev/10-ab67fabc814b4313a3ffee5c7e5d684c
 
 # 2. REST / RESTFUL API 
 
