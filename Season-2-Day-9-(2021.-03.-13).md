@@ -67,6 +67,7 @@ public void testGetPageHierarchyAsXml() throws Exception {
 
 ### 시작하기
 - (추천)ide: WebStorm, VSCode
+- 준비물: node 설치, npm 설치
 - 따라하기
 ```
 1. @nestjs/cli 설치: npm i -g @nestjs/cli
